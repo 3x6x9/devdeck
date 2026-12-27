@@ -69,8 +69,14 @@ export default function QrCodeGenerator() {
 		let qrInput = input;
 
 		if (mode === "wifi") {
-			if (!ssid.trim()) {
+			if (!ssid) {
 				setError("Network name (SSID) is required.");
+				return;
+			}
+
+			const ssidByteLength = new TextEncoder().encode(ssid).length;
+			if (ssidByteLength > 32) {
+				setError("Network names (SSID) must be 32 UTF-8 bytes or fewer.");
 				return;
 			}
 
