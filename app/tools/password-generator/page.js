@@ -1,7 +1,7 @@
 import PasswordGenerator from "@/features/tools/password-generator/PasswordGenerator";
 
 export const metadata = {
-	title: "Password Generator | DevDeck",
+	title: "Password Generator",
 	description:
 		"Generate secure, customizable passwords with configurable length and character sets.",
 };

@@ -14,9 +14,9 @@ export default function ToolOutput({
 	return (
 		<div className="space-y-2">
 			<div className="flex items-center justify-between">
-				<label htmlFor="tool-output-textarea" className="text-sm font-medium text-muted-foreground">
+				<span className="text-sm font-medium text-muted-foreground">
 					Output
-				</label>
+				</span>
 
 				<Button
 					variant="ghost"
@@ -39,7 +39,12 @@ export default function ToolOutput({
 			</div>
 
 			<Card>
-				<CardContent id="tool-output-textarea" aria-live="polite" className="min-h-36 whitespace-pre-wrap break-all p-4 text-sm font-mono">
+				<CardContent
+					role="region"
+					aria-label="Output"
+					aria-live="polite"
+					className="min-h-36 whitespace-pre-wrap break-all p-4 text-sm font-mono"
+				>
 					{output || (
 						<span className="text-muted-foreground">
 							{placeholder}

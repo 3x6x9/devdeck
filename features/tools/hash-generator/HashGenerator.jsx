@@ -35,7 +35,7 @@ export default function HashGenerator() {
 
 	const {
 		input,
-		setInput,
+		handleInputChange,
 
 		output,
 		setOutput,
@@ -110,10 +110,7 @@ export default function HashGenerator() {
 
 			<ToolInput
 				value={input}
-				onChange={(value) => {
-					setInput(value);
-					resetFeedback();
-				}}
+				onChange={handleInputChange}
 				onKeyDown={handleKeyDown(handleGenerate)}
 				placeholder="Enter text to hash..."
 				maxLength={INPUT_LIMITS.DEFAULT}

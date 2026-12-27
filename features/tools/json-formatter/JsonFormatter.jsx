@@ -18,7 +18,8 @@ import ToolOutput from "@/features/tools/shared/ToolOutput";
 export default function JsonFormatter() {
 	const {
 		input,
-		setInput,
+		handleInputChange,
+		inputExceedsLimit,
 
 		output,
 		setOutput,
@@ -29,27 +30,14 @@ export default function JsonFormatter() {
 		copied,
 
 		resetStatus,
-		resetFeedback,
 
 		handleClear,
 		handleCopy,
 		handleKeyDown
 	} = useTool();
 
-	const exceedsLimit = () => {
-		if (input.length > INPUT_LIMITS.JSON) {
-			setError(
-				`Input cannot exceed ${INPUT_LIMITS.JSON.toLocaleString()} characters.`
-			);
-			setOutput("");
-			return true;
-		}
-
-		return false;
-	};
-
 	const runTransform = (transformFn, errorMessage) => {
-		if (exceedsLimit()) return;
+		if (inputExceedsLimit(INPUT_LIMITS.JSON)) return;
 
 		resetStatus();
 
@@ -91,10 +79,7 @@ export default function JsonFormatter() {
 		>
 			<ToolInput
 				value={input}
-				onChange={(value) => {
-					setInput(value);
-					resetFeedback();
-				}}
+				onChange={handleInputChange}
 				onKeyDown={handleKeyDown(handleFormat)}
 				placeholder="Paste your JSON here..."
 				maxLength={INPUT_LIMITS.JSON}

@@ -17,7 +17,7 @@ import { formatJson } from "@/lib/formatting/json";
 export default function JwtDecoderPage() {
 	const {
 		input,
-		setInput,
+		handleInputChange,
 
 		output,
 		setOutput,
@@ -28,7 +28,6 @@ export default function JwtDecoderPage() {
 		copied,
 
 		resetFeedback,
-
 		handleClear,
 		handleCopy,
 		handleKeyDown
@@ -71,10 +70,7 @@ export default function JwtDecoderPage() {
 		>
 			<ToolInput
 				value={input}
-				onChange={(value) => {
-					setInput(value);
-					resetFeedback();
-				}}
+				onChange={handleInputChange}
 				onKeyDown={handleKeyDown(handleDecode)}
 				placeholder="Paste your JWT here..."
 				maxLength={INPUT_LIMITS.JWT}
