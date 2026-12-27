@@ -10,6 +10,7 @@ DevDeck is a collection of browser-based developer utilities built with Next.js.
 | UUID Generator | Generate one or more UUID v4 identifiers. |
 | Password Generator | Generate passwords with configurable length and character sets. |
 | Filler Text Generator | Create developer-themed placeholder text. |
+| Color Converter | Convert colors between HEX, RGB, and HSL formats. |
 | Base64 Encoder | Encode and decode Base64 text. |
 | HTML Entity Encoder | Encode and decode HTML entities. |
 | URL Encoder | Encode and decode URL components. |

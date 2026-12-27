@@ -11,7 +11,8 @@ import {
 	Globe,
 	CalendarClock,
 	FileText,
-	BadgeInfo
+	BadgeInfo,
+	Palette
 } from "lucide-react";
 
 /**
@@ -52,7 +53,7 @@ export const tools = [
 		status: "available",
 		category: "Encoding",
 		icon: Link,
-		accent: "olive",
+		accent: "violet",
 		featured: false,
 		tags: ["url", "encode", "decode", "uri"]
 	},
@@ -153,7 +154,7 @@ export const tools = [
 		description: "Parse and inspect cron expressions by breaking them into their individual time fields.",
 		href: "/tools/cron-parser",
 		category: "Parsing",
-		accent: "mauve",
+		accent: "sky",
 		tags: [
 			"cron",
 			"parser",
@@ -201,6 +202,18 @@ export const tools = [
 		featured: true,
 		icon: KeyRound,
 		status: "available"
+	},
+	{
+		id: "color-converter",
+		title: "Color Converter",
+		description: "Convert colors between HEX, RGB, and HSL formats.",
+		href: "/tools/color-converter",
+		status: "available",
+		category: "Utilities",
+		icon: Palette,
+		accent: "rose",
+		featured: false,
+		tags: ["color", "hex", "rgb", "hsl", "css", "converter"]
 	}
 ];
 

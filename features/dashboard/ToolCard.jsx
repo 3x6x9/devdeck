@@ -4,15 +4,16 @@ import { cn } from "@/lib/utils";
 const ACCENT_GLOW_CLASSES = {
 	emerald: "bg-emerald-400/30 dark:bg-emerald-500",
 	cyan: "bg-cyan-400/30 dark:bg-cyan-500",
-	olive: "bg-olive-400/30 dark:bg-olive-500",
+	violet: "bg-violet-400/30 dark:bg-violet-500",
 	orange: "bg-orange-400/30 dark:bg-orange-500",
 	red: "bg-red-400/30 dark:bg-red-500",
 	purple: "bg-purple-400/30 dark:bg-purple-500",
 	yellow: "bg-yellow-400/30 dark:bg-yellow-500",
 	pink: "bg-pink-400/30 dark:bg-pink-500",
+	rose: "bg-rose-400/30 dark:bg-rose-500",
 	lime: "bg-lime-400/30 dark:bg-lime-500",
 	blue: "bg-blue-400/30 dark:bg-blue-500",
-	mauve: "bg-mauve-400/30 dark:bg-mauve-500",
+	sky: "bg-sky-400/30 dark:bg-sky-500",
 	fuchsia: "bg-fuchsia-400/30 dark:bg-fuchsia-500",
 	stone: "bg-stone-400/30 dark:bg-stone-500",
 };
