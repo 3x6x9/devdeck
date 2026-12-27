@@ -22,7 +22,8 @@ import {
 export default function HtmlEntityEncoder() {
 	const {
 		input,
-		setInput,
+		handleInputChange,
+		inputExceedsLimit,
 
 		output,
 		setOutput,
@@ -33,27 +34,14 @@ export default function HtmlEntityEncoder() {
 		copied,
 
 		resetStatus,
-		resetFeedback,
 
 		handleClear,
 		handleCopy,
 		handleKeyDown
 	} = useTool();
 
-	const exceedsLimit = () => {
-		if (input.length > INPUT_LIMITS.DEFAULT) {
-			setError(
-				`Input cannot exceed ${INPUT_LIMITS.DEFAULT.toLocaleString()} characters.`
-			);
-			setOutput("");
-			return true;
-		}
-
-		return false;
-	};
-
 	const handleEncode = () => {
-		if (exceedsLimit()) return;
+		if (inputExceedsLimit(INPUT_LIMITS.DEFAULT)) return;
 
 		resetStatus();
 
@@ -75,7 +63,7 @@ export default function HtmlEntityEncoder() {
 	};
 
 	const handleDecode = () => {
-		if (exceedsLimit()) return;
+		if (inputExceedsLimit(INPUT_LIMITS.DEFAULT)) return;
 
 		resetStatus();
 
@@ -104,10 +92,7 @@ export default function HtmlEntityEncoder() {
 		>
 			<ToolInput
 				value={input}
-				onChange={(value) => {
-					setInput(value);
-					resetFeedback();
-				}}
+				onChange={handleInputChange}
 				onKeyDown={handleKeyDown(handleEncode)}
 				placeholder="Enter HTML text..."
 				maxLength={INPUT_LIMITS.DEFAULT}

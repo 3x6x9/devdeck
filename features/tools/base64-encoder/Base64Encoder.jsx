@@ -22,32 +22,21 @@ import ToolOutput from "@/features/tools/shared/ToolOutput";
 export default function Base64Encoder() {
 	const {
 		input,
-		setInput,
+		handleInputChange,
+		inputExceedsLimit,
 		output,
 		setOutput,
 		error,
 		setError,
 		copied,
 		resetStatus,
-		resetFeedback,
 		handleClear,
 		handleCopy,
 		handleKeyDown
 	} = useTool();
 
-	const exceedsLimit = () => {
-		if (input.length > INPUT_LIMITS.BASE64) {
-			setError(
-				`Input cannot exceed ${INPUT_LIMITS.BASE64.toLocaleString()} characters.`
-			);
-			setOutput("");
-			return true;
-		}
-		return false;
-	};
-
 	const handleEncode = () => {
-		if (exceedsLimit()) return;
+		if (inputExceedsLimit(INPUT_LIMITS.BASE64)) return;
 
 		resetStatus();
 
@@ -55,7 +44,7 @@ export default function Base64Encoder() {
 	};
 
 	const handleDecode = () => {
-		if (exceedsLimit()) return;
+		if (inputExceedsLimit(INPUT_LIMITS.BASE64)) return;
 
 		const sanitized = input.replace(/\s+/g, "");
 
@@ -82,10 +71,7 @@ export default function Base64Encoder() {
 		>
 			<ToolInput
 				value={input}
-				onChange={(value) => {
-					setInput(value);
-					resetFeedback();
-				}}
+				onChange={handleInputChange}
 				onKeyDown={handleKeyDown(handleEncode)}
 				placeholder="Enter text or Base64 string..."
 				maxLength={INPUT_LIMITS.BASE64}

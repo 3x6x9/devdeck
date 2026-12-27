@@ -20,6 +20,21 @@ export default function useTool() {
 		setOutput("");
 	};
 
+	const handleInputChange = (value) => {
+		setInput(value);
+		resetFeedback();
+	};
+
+	const inputExceedsLimit = (maxLength) => {
+		if (input.length <= maxLength) return false;
+
+		setError(
+			`Input cannot exceed ${maxLength.toLocaleString()} characters.`
+		);
+		setOutput("");
+		return true;
+	};
+
 	const handleClear = () => {
 		if (copyTimeout.current) {
 			clearTimeout(copyTimeout.current);
@@ -75,7 +90,8 @@ export default function useTool() {
 
 	return {
 		input,
-		setInput,
+		handleInputChange,
+		inputExceedsLimit,
 
 		output,
 		setOutput,

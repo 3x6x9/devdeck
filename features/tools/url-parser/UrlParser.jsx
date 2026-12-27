@@ -18,7 +18,7 @@ import { formatJson } from "@/lib/formatting/json";
 export default function UrlParserPage() {
 	const {
 		input,
-		setInput,
+		handleInputChange,
 
 		output,
 		setOutput,
@@ -27,8 +27,6 @@ export default function UrlParserPage() {
 		setError,
 
 		copied,
-
-		resetFeedback,
 
 		handleClear,
 		handleCopy,
@@ -58,10 +56,7 @@ export default function UrlParserPage() {
 		>
 			<ToolInput
 				value={input}
-				onChange={(value) => {
-					setInput(value);
-					resetFeedback();
-				}}
+				onChange={handleInputChange}
 				onKeyDown={handleKeyDown(handleParse)}
 				placeholder="https://john:secret123@example.com/path/to/page?query=1#section"
 				maxLength={INPUT_LIMITS.DEFAULT}

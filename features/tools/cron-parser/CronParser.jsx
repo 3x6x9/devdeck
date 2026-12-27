@@ -18,7 +18,7 @@ import { formatJson } from "@/lib/formatting/json";
 export default function CronParserPage() {
 	const {
 		input,
-		setInput,
+		handleInputChange,
 
 		output,
 		setOutput,
@@ -27,8 +27,6 @@ export default function CronParserPage() {
 		setError,
 
 		copied,
-
-		resetFeedback,
 
 		handleClear,
 		handleCopy,
@@ -58,10 +56,7 @@ export default function CronParserPage() {
 		>
 			<ToolInput
 				value={input}
-				onChange={(value) => {
-					setInput(value);
-					resetFeedback();
-				}}
+				onChange={handleInputChange}
 				onKeyDown={handleKeyDown(handleParse)}
 				placeholder="*/5 * * * *"
 				maxLength={INPUT_LIMITS.DEFAULT}
