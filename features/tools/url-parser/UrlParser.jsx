@@ -28,6 +28,7 @@ export default function UrlParserPage() {
 
 		copied,
 
+		resetFeedback,
 		handleClear,
 		handleCopy,
 		handleKeyDown

@@ -28,6 +28,7 @@ export default function CronParserPage() {
 
 		copied,
 
+		resetFeedback,
 		handleClear,
 		handleCopy,
 		handleKeyDown

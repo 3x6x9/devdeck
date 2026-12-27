@@ -27,6 +27,7 @@ export default function JwtDecoderPage() {
 
 		copied,
 
+		resetFeedback,
 		handleClear,
 		handleCopy,
 		handleKeyDown
