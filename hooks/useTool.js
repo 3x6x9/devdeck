@@ -102,6 +102,8 @@ export default function useTool() {
 	};
 
 	const handleKeyDown = (onSubmit) => (e) => {
+		if (e.nativeEvent.isComposing) return;
+
 		if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
 			e.preventDefault();
 			onSubmit();

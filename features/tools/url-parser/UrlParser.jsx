@@ -19,6 +19,7 @@ export default function UrlParserPage() {
 	const {
 		input,
 		handleInputChange,
+		inputExceedsLimit,
 
 		output,
 		setOutput,
@@ -36,6 +37,7 @@ export default function UrlParserPage() {
 
 	const handleParse = () => {
 		resetFeedback();
+		if (inputExceedsLimit(INPUT_LIMITS.DEFAULT)) return;
 
 		const result = validateUrl(input);
 

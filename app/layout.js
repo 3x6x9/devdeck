@@ -1,5 +1,4 @@
 import "./globals.css";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import ThemeProvider from "@/components/ThemeProvider";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import ConsentBanner from "@/components/analytics/ConsentBanner";
@@ -40,7 +39,6 @@ export default function RootLayout({ children }) {
 						<ConsentBanner />
 					</ConsentProvider>
 				</ThemeProvider>
-				<SpeedInsights />
 			</body>
 		</html>
 	);

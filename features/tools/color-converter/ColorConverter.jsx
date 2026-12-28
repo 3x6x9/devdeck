@@ -23,6 +23,8 @@ export default function ColorConverter() {
 	const [error, setError] = useState("");
 	const [copiedFormat, setCopiedFormat] = useState("");
 	const copyTimeout = useRef(null);
+	const resultRevision = useRef(0);
+	const copyRequest = useRef(0);
 
 	useEffect(() => {
 		return () => {
@@ -38,10 +40,16 @@ export default function ColorConverter() {
 		setCopiedFormat("");
 	};
 
+	const invalidateCopy = () => {
+		resultRevision.current += 1;
+		copyRequest.current += 1;
+		clearCopiedStatus();
+	};
+
 	const convert = (value = input) => {
+		invalidateCopy();
 		setError("");
 		setResult(null);
-		clearCopiedStatus();
 
 		try {
 			setResult(convertColor(value));
@@ -51,30 +59,48 @@ export default function ColorConverter() {
 	};
 
 	const handleInputChange = (value) => {
+		invalidateCopy();
 		setInput(value);
 		setResult(null);
 		setError("");
-		clearCopiedStatus();
 	};
 
 	const handleClear = () => {
+		invalidateCopy();
 		setInput("");
 		setResult(null);
 		setError("");
-		clearCopiedStatus();
 	};
 
 	const handleCopy = async (key, value) => {
+		const request = ++copyRequest.current;
+		const revision = resultRevision.current;
+
 		try {
 			await navigator.clipboard.writeText(value);
+			if (
+				request !== copyRequest.current ||
+				revision !== resultRevision.current
+			) return;
+
 			setError("");
 			setCopiedFormat(key);
 			if (copyTimeout.current) clearTimeout(copyTimeout.current);
 			copyTimeout.current = setTimeout(() => {
-				setCopiedFormat("");
-				copyTimeout.current = null;
+				if (
+					request === copyRequest.current &&
+					revision === resultRevision.current
+				) {
+					setCopiedFormat("");
+					copyTimeout.current = null;
+				}
 			}, 2000);
 		} catch (copyError) {
+			if (
+				request !== copyRequest.current ||
+				revision !== resultRevision.current
+			) return;
+
 			console.error(copyError);
 			setCopiedFormat("");
 			setError("Failed to copy color value.");

@@ -58,15 +58,14 @@ Current focus:
 
 # 🔒 Privacy & Analytics
 
-DevDeck uses **Vercel Web Analytics** for anonymous usage insights.
+DevDeck uses **Vercel Web Analytics** for usage measurement and **Vercel Speed
+Insights** for performance measurement.
 
 Privacy principles:
 
-* analytics are opt-in
-* no advertising cookies
-* no user profiling
-* no personally identifiable information
-* analytics are only initialized after explicit consent
+* both integrations are only initialized after explicit consent
+* the consent choice is saved for the current tab session and requested
+  again in a new session
 
 Consent architecture:
 
@@ -82,7 +81,7 @@ Consent state is shared through React Context.
 Storage:
 
 ```text
-localStorage
+sessionStorage
 ```
 
 Storage key:
@@ -107,11 +106,14 @@ or
 }
 ```
 
-Analytics are **not rendered** until consent has been granted.
+Vercel Web Analytics and Speed Insights are **not rendered** until consent has
+been granted.
 
 The consent banner displays the following privacy statement:
 
-> DevDeck uses privacy-friendly, anonymized analytics to understand which tools are used most often. No advertising cookies or personal profiles are created.
+> Accept to enable Vercel Web Analytics and Speed Insights for usage and
+> performance measurement. Your choice is saved for this tab session; you
+> will be asked again in a new session.
 
 ---
 
@@ -1290,7 +1292,7 @@ API:
 
 ```js
 input
-setInput
+handleInputChange
 
 output
 setOutput
@@ -1525,8 +1527,8 @@ Continue following:
 * keyboard shortcuts for action-based tools
 * do not force custom tools into generic abstractions
 * application-wide state should be managed with dedicated Context Providers when shared across unrelated features
-* browser-only APIs (e.g. localStorage) should be accessed after hydration to avoid SSR hydration mismatches
-* analytics must remain opt-in and only initialize after explicit consent
+* browser-only APIs (e.g. sessionStorage) should be accessed after hydration to avoid SSR hydration mismatches
+* telemetry must remain opt-in and only initialize after explicit consent
 
 ---
 
@@ -1545,7 +1547,7 @@ DevDeck is a Next.js 16 application using:
 
 Additional platform features:
 
-* Vercel Web Analytics
+* Vercel Web Analytics and Speed Insights
 * ConsentProvider for privacy preferences
 * ConsentBanner using shadcn/ui
 
@@ -1579,10 +1581,10 @@ Completed tools:
 Analytics architecture:
 
 * analytics are disabled by default
-* consent is stored in localStorage under "devdeck-consent"
+* consent is stored in sessionStorage under "devdeck-consent"
 * ConsentProvider manages global consent state
-* AnalyticsProvider conditionally renders Vercel Analytics
-* ConsentBanner prompts the user for anonymous analytics consent
+* AnalyticsProvider conditionally renders Vercel Analytics and Speed Insights
+* ConsentBanner prompts the user for session-scoped telemetry consent
 * browser-only APIs are accessed after hydration to avoid SSR hydration mismatches
 
 ---

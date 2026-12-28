@@ -34,15 +34,32 @@ export default function ConsentBanner() {
 						<p className="text-sm text-muted-foreground">
 							DevDeck uses privacy-friendly, anonymized analytics to
 							understand which tools are used most often. No advertising
-							cookies or personal profiles are created.{" "}
+							cookies or personal profiles are created.
+
+						</p>
+						<p className="text-sm text-muted-foreground">
+							Accept to enable Vercel Web Analytics and Speed Insights
+							for usage and performance measurement. Your choice is
+							saved for this tab session. You will be asked again in a
+							new session. Learn more about{" "}
 							<a
 								href="https://vercel.com/docs/analytics"
 								target="_blank"
 								rel="noopener noreferrer"
 								className="font-medium text-primary underline underline-offset-4"
 							>
-								Learn more about Vercel Analytics
+								Vercel Analytics
 							</a>
+							{" or "}
+							<a
+								href="https://vercel.com/docs/speed-insights"
+								target="_blank"
+								rel="noopener noreferrer"
+								className="font-medium text-primary underline underline-offset-4"
+							>
+								Speed Insights
+							</a>
+							{"."}
 						</p>
 					</div>
 

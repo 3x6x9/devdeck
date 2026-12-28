@@ -26,7 +26,6 @@ export default function ToolInput({
 				id="tool-input-textarea"
 				value={value}
 				placeholder={placeholder}
-				maxLength={maxLength}
 				aria-invalid={validationError ? true : undefined}
 				aria-describedby={validationError ? errorId : undefined}
 				onChange={(e) => onChange(e.target.value)}

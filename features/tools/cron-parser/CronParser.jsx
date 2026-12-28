@@ -22,6 +22,7 @@ export default function CronParserPage() {
 	const {
 		input,
 		handleInputChange,
+		inputExceedsLimit,
 
 		output,
 		setOutput,
@@ -39,6 +40,7 @@ export default function CronParserPage() {
 	const handleParse = () => {
 		resetFeedback();
 		setInputError("");
+		if (inputExceedsLimit(INPUT_LIMITS.DEFAULT)) return;
 
 		const result = validateCron(input);
 

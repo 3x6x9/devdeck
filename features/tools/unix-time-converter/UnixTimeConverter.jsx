@@ -32,6 +32,11 @@ export default function UnixTimeConverter() {
 		setError("");
 		setResult(null);
 
+		if (input.length > INPUT_LIMITS.UNIX_TIME) {
+			setError(`Input cannot exceed ${INPUT_LIMITS.UNIX_TIME} characters.`);
+			return;
+		}
+
 		if (!isValidUnixInput(input)) {
 			setError("Must be a numeric timestamp.");
 			return;

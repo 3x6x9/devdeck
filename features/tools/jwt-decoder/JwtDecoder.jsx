@@ -18,6 +18,7 @@ export default function JwtDecoderPage() {
 	const {
 		input,
 		handleInputChange,
+		inputExceedsLimit,
 
 		output,
 		setOutput,
@@ -35,6 +36,7 @@ export default function JwtDecoderPage() {
 
 	const handleDecode = () => {
 		resetFeedback();
+		if (inputExceedsLimit(INPUT_LIMITS.JWT)) return;
 
 		const result = parseJwt(input);
 

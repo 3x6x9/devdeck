@@ -1,6 +1,7 @@
 "use client";
 
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { useConsent } from "@/hooks/useConsent";
 
 export default function AnalyticsProvider() {
@@ -14,5 +15,10 @@ export default function AnalyticsProvider() {
 		return null;
 	}
 
-	return <Analytics />;
+	return (
+		<>
+			<Analytics />
+			<SpeedInsights />
+		</>
+	);
 }
