@@ -22,6 +22,8 @@ export default function UnixTimeConverter() {
 	const [error, setError] = useState("");
 
 	const handleKeyDown = (e) => {
+		if (e.nativeEvent.isComposing) return;
+
 		if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
 			e.preventDefault();
 			convert();

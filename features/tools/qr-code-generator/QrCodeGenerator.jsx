@@ -106,14 +106,14 @@ export default function QrCodeGenerator() {
 			qrInput = createWifiQrPayload({ ssid, password, security, hidden });
 		}
 
-		const result = qrCodeSchema.safeParse(qrInput);
-
-		if (!result.success) {
-			setError(result.error.issues?.[0]?.message || "Invalid input.");
-			return;
-		}
-
 		try {
+			const result = qrCodeSchema.safeParse(qrInput);
+
+			if (!result.success) {
+				setError(result.error.issues?.[0]?.message || "Invalid input.");
+				return;
+			}
+
 			setLoading(true);
 
 			const dataUrl = await QRCode.toDataURL(result.data, QR_CODE_OPTIONS);

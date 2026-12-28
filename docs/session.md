@@ -109,7 +109,7 @@ or
 Vercel Web Analytics and Speed Insights are **not rendered** until consent has
 been granted.
 
-The consent banner displays the following privacy statement:
+The consent banner displays the following consent statement:
 
 > Accept to enable Vercel Web Analytics and Speed Insights for usage and
 > performance measurement. Your choice is saved for this tab session; you
@@ -446,8 +446,6 @@ Pipeline:
 Input
  ↓
 parseJwt()
- ↓
-decodeJwt()
  ↓
 ToolOutput
 ```
