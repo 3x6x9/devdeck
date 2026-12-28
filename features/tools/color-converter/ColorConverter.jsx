@@ -75,6 +75,7 @@ export default function ColorConverter() {
 	const handleCopy = async (key, value) => {
 		const request = ++copyRequest.current;
 		const revision = resultRevision.current;
+		clearCopiedStatus();
 
 		try {
 			await navigator.clipboard.writeText(value);
