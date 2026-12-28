@@ -58,60 +58,15 @@ Current focus:
 
 # 🔒 Privacy & Analytics
 
-DevDeck uses **Vercel Web Analytics** for anonymous usage insights.
+The `@vercel/analytics` package is a dependency, but its Web Analytics component
+is not currently rendered. No consent provider, banner, storage helper, or
+`useConsent` hook is implemented. `SpeedInsights` is currently rendered in
+`app/layout.js` without a consent condition.
 
-Privacy principles:
-
-* analytics are opt-in
-* no advertising cookies
-* no user profiling
-* no personally identifiable information
-* analytics are only initialized after explicit consent
-
-Consent architecture:
-
-```text
-ConsentProvider
-        │
-        ├── AnalyticsProvider
-        └── ConsentBanner
-```
-
-Consent state is shared through React Context.
-
-Storage:
-
-```text
-localStorage
-```
-
-Storage key:
-
-```text
-devdeck-consent
-```
-
-Stored value:
-
-```json
-{
-  "analytics": true
-}
-```
-
-or
-
-```json
-{
-  "analytics": false
-}
-```
-
-Analytics are **not rendered** until consent has been granted.
-
-The consent banner displays the following privacy statement:
-
-> DevDeck uses privacy-friendly, anonymized analytics to understand which tools are used most often. No advertising cookies or personal profiles are created.
+An opt-in Web Analytics flow is planned, not implemented. Until that work is
+done, do not describe Web Analytics as active or claim that a consent choice is
+being collected or enforced. If Web Analytics is enabled later, it must not be
+rendered until the visitor explicitly opts in.
 
 ---
 
@@ -151,19 +106,11 @@ features/
     filler-text-generator/
     password-generator/
 
-components/
-  analytics/
-    AnalyticsProvider.jsx
-    ConsentBanner.jsx
-    ConsentProvider.jsx
-
 hooks/
   useTool.js
-  useConsent.js
 
 lib/
   constants.js
-  consent.js
 
   analysis/
   encoding/
@@ -1094,6 +1041,12 @@ Supports:
 * lists
 * step values
 
+Numeric base/step expressions are described for all five fields. For example,
+`5/10` in the minute field is described as "Every 10 minutes starting at 5",
+while `1-10/2` in the hour field is described as "Every 2 hours from 1 through
+10". Month and weekday endpoints use their names when available. Each stepped
+entry in a comma-separated list receives its own explanation.
+
 Examples:
 
 ```text
@@ -1231,7 +1184,6 @@ Current:
 lib/
 
 constants.js
-consent.js
 
 encoding/
   base64.js
@@ -1290,7 +1242,7 @@ API:
 
 ```js
 input
-setInput
+handleInputChange(value)
 
 output
 setOutput
@@ -1308,29 +1260,13 @@ handleCopy()
 handleKeyDown()
 ```
 
-### useConsent
+`handleInputChange(value)` updates the input and clears stale output and
+feedback.
 
-Location:
+### Planned consent support
 
-```text
-hooks/useConsent.js
-```
-
-Purpose:
-
-Provide application-wide access to the consent state managed by `ConsentProvider`.
-
-Exposes:
-
-```js
-loaded
-consent
-
-accept()
-reject()
-```
-
-The hook is exclusively used by the analytics system and is intentionally separate from the shared tool lifecycle handled by `useTool`.
+There is no `useConsent` hook or consent API in the current application. Add
+and document one only when an opt-in Web Analytics flow is implemented.
 
 ---
 
@@ -1526,7 +1462,7 @@ Continue following:
 * do not force custom tools into generic abstractions
 * application-wide state should be managed with dedicated Context Providers when shared across unrelated features
 * browser-only APIs (e.g. localStorage) should be accessed after hydration to avoid SSR hydration mismatches
-* analytics must remain opt-in and only initialize after explicit consent
+* if Web Analytics is enabled, it must remain opt-in and only initialize after explicit consent
 
 ---
 
@@ -1545,9 +1481,9 @@ DevDeck is a Next.js 16 application using:
 
 Additional platform features:
 
-* Vercel Web Analytics
-* ConsentProvider for privacy preferences
-* ConsentBanner using shadcn/ui
+* `@vercel/analytics` is installed but its Web Analytics component is not rendered
+* Speed Insights currently renders without a consent condition
+* an opt-in Web Analytics consent flow is planned but not implemented
 
 Architecture:
 
@@ -1576,14 +1512,12 @@ Completed tools:
 * Filler Text Generator
 * Password Generator
 
-Analytics architecture:
+Analytics status:
 
-* analytics are disabled by default
-* consent is stored in localStorage under "devdeck-consent"
-* ConsentProvider manages global consent state
-* AnalyticsProvider conditionally renders Vercel Analytics
-* ConsentBanner prompts the user for anonymous analytics consent
-* browser-only APIs are accessed after hydration to avoid SSR hydration mismatches
+* Web Analytics is not currently rendered
+* no consent banner, provider, storage key, or `useConsent` API exists
+* any future Web Analytics integration must wait for explicit opt-in
+* browser-only APIs should be accessed after hydration to avoid SSR hydration mismatches
 
 ---
 
