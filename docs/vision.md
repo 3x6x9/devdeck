@@ -35,7 +35,7 @@ Prefer native APIs and lightweight libraries.
 
 ### 3. Privacy by default
 
-No tracking, no user data collection.
+No tracking, no user data collection. Analytics are disabled by default and enabled only after consent.
 
 ### 4. Instant usability
 

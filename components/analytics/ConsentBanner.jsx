@@ -40,8 +40,7 @@ export default function ConsentBanner() {
 						<p className="text-sm text-muted-foreground">
 							Accept to enable Vercel Web Analytics and Speed Insights
 							for usage and performance measurement. Your choice is
-							saved for this tab session. You will be asked again in a
-							new session. Learn more about{" "}
+							saved for this tab session. Learn more about{" "}
 							<a
 								href="https://vercel.com/docs/analytics"
 								target="_blank"

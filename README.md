@@ -21,7 +21,7 @@ DevDeck is a collection of browser-based developer utilities built with Next.js.
 | Cron Parser | Inspect cron expression fields. |
 | Unix Time Converter | Convert Unix timestamps to readable dates. |
 
-The interface includes light and dark themes and adapts to smaller screens. Most tools run in the browser. The site also loads Vercel Analytics and Speed Insights.
+The interface includes light and dark themes and adapts to smaller screens. Most tools run in the browser. Vercel Analytics and Speed Insights load only after explicit consent.
 
 ## Requirements
 
@@ -80,8 +80,9 @@ Each tool has a route under `app/tools/<tool>/` and an implementation under `fea
 1. Implement the tool in `features/tools/<tool>/`, reusing shared components from `features/tools/shared/` where appropriate.
 2. Add a route at `app/tools/<tool>/page.js`. Keep it focused on page metadata and rendering the tool feature.
 3. Add the tool's metadata and route to `data/tools.js`.
-4. Put reusable validation, encoding, or formatting logic in the matching `lib/` directory.
-5. Run `npm run lint` and `npm run build`.
+4. Add the tool route to the separate sitemap list in `lib/sitemap-pages.js`.
+5. Put reusable validation, encoding, or formatting logic in the matching `lib/` directory.
+6. Run `npm run lint` and `npm run build`.
 
 Input-based tools can use `Ctrl+Enter` (or `Cmd+Enter` on macOS) to run their primary action and `Escape` to clear, where implemented.
 

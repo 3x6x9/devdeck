@@ -6,7 +6,11 @@ import ToolLayout from "@/features/tools/ToolLayout";
 
 import { Card } from "@/components/ui/card";
 import { INPUT_LIMITS } from "@/lib/constants";
-import { isValidUnixInput, parseUnixTimestamp } from "@/lib/validators/unixTime";
+import {
+	isNumericUnixInput,
+	isValidUnixInput,
+	parseUnixTimestamp
+} from "@/lib/validators/unixTime";
 import ToolInput from "@/features/tools/shared/ToolInput";
 import ToolError from "@/features/tools/shared/ToolError";
 import { Trash2 } from "lucide-react";
@@ -37,8 +41,15 @@ export default function UnixTimeConverter() {
 			return;
 		}
 
-		if (!isValidUnixInput(input)) {
+		if (!isNumericUnixInput(input)) {
 			setError("Must be a numeric timestamp.");
+			return;
+		}
+
+		if (!isValidUnixInput(input)) {
+			setError(
+				"Timestamp magnitude is outside the supported range. Use seconds below 10,000,000,000 or milliseconds at or above 1,000,000,000,000."
+			);
 			return;
 		}
 

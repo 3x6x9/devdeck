@@ -44,10 +44,9 @@ The registry powers:
 - Navigation
 - Search
 - Categories 
-- sitemap
 - Related tools
 
-This provides a single source of truth.
+Sitemap entries are maintained separately in `lib/sitemap-pages.js` and are not derived from `data/tools.js`.
 
 ---
 

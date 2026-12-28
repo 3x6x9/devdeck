@@ -85,6 +85,8 @@ export default function HashGenerator() {
 	};
 
 	const onKeyDown = (event) => {
+		if (event.nativeEvent.isComposing) return;
+
 		if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
 			event.preventDefault();
 			handleGenerate();

@@ -66,8 +66,9 @@ Example:
 ```text
 features/
     dashboard/
-    qr-code-generator/
-    unix-time-converter/
+    tools/
+        qr-code-generator/
+        unix-time-converter/
 ```
 
 A feature may contain:
