@@ -2,7 +2,9 @@ import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import ThemeProvider from "@/components/ThemeProvider";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
+import ConsentBanner from "@/components/analytics/ConsentBanner";
+import ConsentProvider from "@/components/analytics/ConsentProvider";
+import AnalyticsProvider from "@/components/analytics/AnalyticsProvider";
 
 export const metadata = {
 	metadataBase: new URL(process.env.SITE_URL),
@@ -32,10 +34,13 @@ export default function RootLayout({ children }) {
 		>
 			<body className="min-h-full flex flex-col">
 				<ThemeProvider>
-					{children}
+					<ConsentProvider>
+						{children}
+						<AnalyticsProvider />
+						<ConsentBanner />
+					</ConsentProvider>
 				</ThemeProvider>
 				<SpeedInsights />
-				<Analytics />
 			</body>
 		</html>
 	);

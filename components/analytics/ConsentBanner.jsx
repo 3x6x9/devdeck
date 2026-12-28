@@ -9,6 +9,7 @@ export default function ConsentBanner() {
 	const {
 		loaded,
 		consent,
+		error,
 		accept,
 		reject,
 	} = useConsent();
@@ -27,15 +28,29 @@ export default function ConsentBanner() {
 				<CardContent className="space-y-4 p-6">
 					<div className="space-y-2">
 						<h2 className="font-semibold">
-							Privacy-friendly analytics
+							Help improve DevDeck
 						</h2>
 
 						<p className="text-sm text-muted-foreground">
 							DevDeck uses privacy-friendly, anonymized analytics to
 							understand which tools are used most often. No advertising
-							cookies or personal profiles are created.
+							cookies or personal profiles are created.{" "}
+							<a
+								href="https://vercel.com/docs/analytics"
+								target="_blank"
+								rel="noopener noreferrer"
+								className="font-medium text-primary underline underline-offset-4"
+							>
+								Learn more about Vercel Analytics
+							</a>
 						</p>
 					</div>
+
+					{error && (
+						<p role="alert" className="text-sm text-destructive">
+							{error}
+						</p>
+					)}
 
 					<div className="flex justify-end gap-2">
 						<Button
