@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Trash2 } from "lucide-react";
 
 import ToolLayout from "@/features/tools/ToolLayout";
@@ -16,6 +17,8 @@ import { parseCron } from "@/lib/encoding/cron";
 import { formatJson } from "@/lib/formatting/json";
 
 export default function CronParserPage() {
+	const [inputError, setInputError] = useState("");
+
 	const {
 		input,
 		handleInputChange,
@@ -24,7 +27,6 @@ export default function CronParserPage() {
 		setOutput,
 
 		error,
-		setError,
 
 		copied,
 
@@ -36,17 +38,33 @@ export default function CronParserPage() {
 
 	const handleParse = () => {
 		resetFeedback();
+		setInputError("");
 
 		const result = validateCron(input);
 
 		if (!result.valid) {
-			setError(result.error);
+			setInputError(result.error);
 			return;
 		}
 
 		const parsed = parseCron(result.value);
 
 		setOutput(formatJson(parsed));
+	};
+
+	const handleClearTool = () => {
+		setInputError("");
+		handleClear();
+	};
+
+	const handleKeyDownWithValidation = handleKeyDown((event) => {
+		setInputError("");
+		handleParse(event);
+	});
+
+	const onKeyDown = (event) => {
+		if (event.key === "Escape") setInputError("");
+		handleKeyDownWithValidation(event);
 	};
 
 	return (
@@ -57,10 +75,15 @@ export default function CronParserPage() {
 		>
 			<ToolInput
 				value={input}
-				onChange={handleInputChange}
-				onKeyDown={handleKeyDown(handleParse)}
+				onChange={(value) => {
+					setInputError("");
+					handleInputChange(value);
+				}}
+				onKeyDown={onKeyDown}
 				placeholder="*/5 * * * *"
 				maxLength={INPUT_LIMITS.DEFAULT}
+				validationError={inputError}
+				errorId="cron-input-error"
 			/>
 
 			<ToolActions
@@ -73,11 +96,12 @@ export default function CronParserPage() {
 						label: "Clear",
 						icon: Trash2,
 						variant: "outline",
-						onClick: handleClear
+						onClick: handleClearTool
 					}
 				]}
 			/>
 
+			<ToolError error={inputError} id="cron-input-error" />
 			<ToolError error={error} />
 
 			<ToolOutput

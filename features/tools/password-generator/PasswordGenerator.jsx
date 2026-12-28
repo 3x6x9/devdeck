@@ -87,7 +87,7 @@ export default function PasswordGenerator() {
 			<div className="space-y-6">
 				<div className="space-y-3">
 					<div className="flex items-center justify-between">
-						<Label htmlFor="password-length">Password Length</Label>
+						<Label id="password-length-label" htmlFor="password-length">Password Length</Label>
 
 						<span className="text-muted-foreground text-sm font-medium">
 				{length}
@@ -96,6 +96,7 @@ export default function PasswordGenerator() {
 
 					<Slider
 						id="password-length"
+						aria-labelledby="password-length-label"
 						min={8}
 						max={64}
 						step={1}

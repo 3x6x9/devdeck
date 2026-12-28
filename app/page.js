@@ -17,7 +17,7 @@ export default function HomePage() {
                 DevDeck
               </h1>
               <div className="flex items-center gap-2">
-                <Button variant="outline" size="icon">
+                <Button asChild variant="outline" size="icon">
                   <a
                     href="https://github.com/3x6x9/devdeck-dev"
                     target="_blank"

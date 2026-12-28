@@ -1,6 +1,6 @@
 import { sitemapPages } from "@/lib/sitemap-pages";
 
-const BASE_URL = process.env.SITE_URL;
+const BASE_URL = process.env.SITE_URL.replace(/\/+$/, "");
 
 export default function sitemap() {
 	return sitemapPages.map((page) => ({

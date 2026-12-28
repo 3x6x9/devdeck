@@ -63,7 +63,7 @@ export default function HtmlEntityEncoder() {
 	};
 
 	const handleDecode = () => {
-		if (inputExceedsLimit(INPUT_LIMITS.DEFAULT)) return;
+		if (inputExceedsLimit(INPUT_LIMITS.HTML_ENTITY_ENCODED)) return;
 
 		resetStatus();
 
@@ -95,7 +95,7 @@ export default function HtmlEntityEncoder() {
 				onChange={handleInputChange}
 				onKeyDown={handleKeyDown(handleEncode)}
 				placeholder="Enter HTML text..."
-				maxLength={INPUT_LIMITS.DEFAULT}
+				maxLength={INPUT_LIMITS.HTML_ENTITY_ENCODED}
 			/>
 
 			<ToolActions

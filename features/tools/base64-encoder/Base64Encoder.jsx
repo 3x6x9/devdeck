@@ -44,7 +44,7 @@ export default function Base64Encoder() {
 	};
 
 	const handleDecode = () => {
-		if (inputExceedsLimit(INPUT_LIMITS.BASE64)) return;
+		if (inputExceedsLimit(INPUT_LIMITS.BASE64_ENCODED)) return;
 
 		const sanitized = input.replace(/\s+/g, "");
 
@@ -74,7 +74,7 @@ export default function Base64Encoder() {
 				onChange={handleInputChange}
 				onKeyDown={handleKeyDown(handleEncode)}
 				placeholder="Enter text or Base64 string..."
-				maxLength={INPUT_LIMITS.BASE64}
+				maxLength={INPUT_LIMITS.BASE64_ENCODED}
 				extraText={true}
 			/>
 

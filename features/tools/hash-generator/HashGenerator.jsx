@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Trash2 } from "lucide-react";
 
 import {
@@ -32,6 +32,7 @@ const ALGORITHMS = [
 
 export default function HashGenerator() {
 	const [algorithm, setAlgorithm] = useState("SHA-256");
+	const requestId = useRef(0);
 
 	const {
 		input,
@@ -50,10 +51,14 @@ export default function HashGenerator() {
 
 		handleClear,
 		handleCopy,
-		handleKeyDown
 	} = useTool();
 
+	useEffect(() => () => {
+		requestId.current += 1;
+	}, []);
+
 	const handleGenerate = async () => {
+		const id = ++requestId.current;
 		resetStatus();
 
 		const result = validateHashInput(input);
@@ -65,14 +70,34 @@ export default function HashGenerator() {
 
 		try {
 			const hash = await generateHash(result.value, algorithm);
+			if (id !== requestId.current) return;
 			setOutput(hash);
 		} catch (err) {
+			if (id !== requestId.current) return;
 			console.error(err);
 			setError("Failed to generate hash.");
 		}
 	};
 
+	const handleInputChangeWithInvalidation = (value) => {
+		requestId.current += 1;
+		handleInputChange(value);
+	};
+
+	const onKeyDown = (event) => {
+		if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+			event.preventDefault();
+			handleGenerate();
+		}
+
+		if (event.key === "Escape") {
+			requestId.current += 1;
+			handleClear();
+		}
+	};
+
 	const handleClearTool = () => {
+		requestId.current += 1;
 		handleClear();
 		setAlgorithm("SHA-256");
 	};
@@ -87,6 +112,7 @@ export default function HashGenerator() {
 				<Select
 					value={algorithm}
 					onValueChange={(value) => {
+						requestId.current += 1;
 						setAlgorithm(value);
 						resetFeedback();
 					}}
@@ -110,8 +136,8 @@ export default function HashGenerator() {
 
 			<ToolInput
 				value={input}
-				onChange={handleInputChange}
-				onKeyDown={handleKeyDown(handleGenerate)}
+				onChange={handleInputChangeWithInvalidation}
+				onKeyDown={onKeyDown}
 				placeholder="Enter text to hash..."
 				maxLength={INPUT_LIMITS.DEFAULT}
 				extraText={true}

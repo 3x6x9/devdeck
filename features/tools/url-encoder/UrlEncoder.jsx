@@ -47,7 +47,7 @@ export default function UrlEncoder() {
 	};
 
 	const handleDecode = () => {
-		if (inputExceedsLimit(INPUT_LIMITS.DEFAULT)) return;
+		if (inputExceedsLimit(INPUT_LIMITS.URL_ENCODED)) return;
 
 		try {
 			resetStatus();
@@ -69,7 +69,7 @@ export default function UrlEncoder() {
 				onChange={handleInputChange}
 				onKeyDown={handleKeyDown(handleEncode)}
 				placeholder="Enter text or a URL..."
-				maxLength={INPUT_LIMITS.DEFAULT}
+				maxLength={INPUT_LIMITS.URL_ENCODED}
 			/>
 
 			<ToolActions

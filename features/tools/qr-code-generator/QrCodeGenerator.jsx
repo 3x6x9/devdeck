@@ -5,7 +5,7 @@ import QRCode from "qrcode";
 import Image from "next/image";
 
 import ToolLayout from "@/features/tools/ToolLayout";
-import { qrCodeSchema } from "@/lib/schemas/qrCodeSchema";
+import { qrCodeSchema, QR_CODE_OPTIONS } from "@/lib/schemas/qrCodeSchema";
 
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -116,10 +116,7 @@ export default function QrCodeGenerator() {
 		try {
 			setLoading(true);
 
-			const dataUrl = await QRCode.toDataURL(result.data, {
-				width: 320,
-				margin: 2
-			});
+			const dataUrl = await QRCode.toDataURL(result.data, QR_CODE_OPTIONS);
 
 			if (id === generationId.current) {
 				setQr(dataUrl);

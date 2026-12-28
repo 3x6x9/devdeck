@@ -1,4 +1,4 @@
-const BASE_URL = process.env.SITE_URL;
+const BASE_URL = process.env.SITE_URL.replace(/\/+$/, "");
 
 export default function robots() {
 	return {

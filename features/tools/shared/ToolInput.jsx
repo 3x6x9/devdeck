@@ -12,7 +12,9 @@ export default function ToolInput({
 									  maxLength = INPUT_LIMITS.DEFAULT,
 									  extraText = false,
 									  compact = false,
-									  label = "Input"
+									  label = "Input",
+									  validationError = "",
+									  errorId
 								  }) {
 	return (
 		<div className="space-y-2">
@@ -25,6 +27,8 @@ export default function ToolInput({
 				value={value}
 				placeholder={placeholder}
 				maxLength={maxLength}
+				aria-invalid={validationError ? true : undefined}
+				aria-describedby={validationError ? errorId : undefined}
 				onChange={(e) => onChange(e.target.value)}
 				onKeyDown={onKeyDown}
 				className={cn(compact ? "min-h-10" : "min-h-36", "resize-y font-mono")}

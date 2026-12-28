@@ -6,11 +6,11 @@ import {
 	AlertTitle,
 } from "@/components/ui/alert";
 
-export default function ToolError({ error }) {
+export default function ToolError({ error, id }) {
 	if (!error) return null;
 
 	return (
-		<Alert variant="destructive">
+		<Alert id={id} variant="destructive">
 			<AlertTitle>Error</AlertTitle>
 			<AlertDescription>{error}</AlertDescription>
 		</Alert>
