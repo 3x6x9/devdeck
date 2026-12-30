@@ -9,7 +9,7 @@
 - [x] ToolLayout system
 - [x] Theme System (Dark / Light)
 - [ ] Dashboard v2 (categories + polish)
-- [ ] Dashboard search
+- [x] Dashboard search
 - [ ] Tool categories
 - [ ] Empty states
 - [x] UUID Generator
