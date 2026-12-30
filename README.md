@@ -11,6 +11,7 @@ DevDeck is a collection of browser-based developer utilities built with Next.js.
 | Password Generator | Generate passwords with configurable length and character sets. |
 | Filler Text Generator | Create developer-themed placeholder text. |
 | Color Converter | Convert colors between HEX, RGB, and HSL formats. |
+| Text Diff Checker | Compare two text blocks and identify added and removed lines. |
 | Base64 Encoder | Encode and decode Base64 text. |
 | HTML Entity Encoder | Encode and decode HTML entities. |
 | URL Encoder | Encode and decode URL components. |

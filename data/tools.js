@@ -12,7 +12,8 @@ import {
 	CalendarClock,
 	FileText,
 	BadgeInfo,
-	Palette
+	Palette,
+	GitCompareArrows
 } from "lucide-react";
 
 /**
@@ -214,6 +215,18 @@ export const tools = [
 		accent: "rose",
 		featured: false,
 		tags: ["color", "hex", "rgb", "hsl", "css", "converter"]
+	},
+	{
+		id: "text-diff-checker",
+		title: "Text Diff Checker",
+		description: "Compare two text blocks and highlight added and removed lines.",
+		href: "/tools/text-diff-checker",
+		status: "available",
+		category: "Utilities",
+		icon: GitCompareArrows,
+		accent: "indigo",
+		featured: false,
+		tags: ["diff", "compare", "text", "changes", "difference"]
 	}
 ];
 
