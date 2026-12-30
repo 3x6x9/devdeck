@@ -121,7 +121,7 @@ export default function ColorConverter() {
 		<ToolLayout
 			title="Color Converter"
 			description="Convert colors between HEX, RGB, and HSL formats."
-			category="Utilities"
+			category="Converters"
 		>
 			<Card className="space-y-5 p-5">
 				<div className="space-y-2">

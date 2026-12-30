@@ -63,7 +63,7 @@ export default function UuidGenerator() {
 		<ToolLayout
 			title="UUID Generator"
 			description="Generate one or more RFC 4122 version 4 UUIDs."
-			category="Utilities"
+			category="Generators"
 		>
 			<div className="mb-4">
 				<Select

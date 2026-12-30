@@ -5,18 +5,24 @@ import DashboardTools, {
 import ThemeToggle from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { SiGithub } from "@icons-pack/react-simple-icons";
+import Link from "next/link";
 
-export default function HomePage() {
+export default function HomePage({ initialCategory = "All" }) {
   return (
-      <main className="min-h-screen bg-background text-foreground">
-        <div className="mx-auto max-w-6xl px-6 py-16">
-          <DashboardSearchProvider>
-            <header className="mb-12 grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(18rem,24rem)_auto] md:grid-rows-[auto_auto] md:gap-x-6 md:gap-y-2">
-              <div className="flex items-center justify-between md:contents">
-                <h1 className="text-5xl font-semibold tracking-tight md:col-start-1 md:row-start-1">
+      <main className="relative min-h-screen overflow-hidden bg-background text-foreground">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[28rem] bg-[radial-gradient(circle_at_top,rgba(120,119,198,0.12),transparent_58%)]" />
+        <div className="relative mx-auto max-w-6xl px-5 py-10 sm:px-6 sm:py-14">
+          <DashboardSearchProvider initialCategory={initialCategory}>
+            <header className="mb-10">
+              <div className="flex items-center justify-between">
+                <Link
+                  href="/"
+                  className="text-lg font-semibold tracking-tight transition-colors hover:text-muted-foreground"
+                  aria-label="Go to DevDeck dashboard"
+                >
                   DevDeck
-                </h1>
-                <div className="flex items-center gap-2 md:col-start-3 md:row-span-2 md:row-start-1 md:self-center">
+                </Link>
+                <div className="flex items-center gap-2">
                   <Button asChild variant="outline" size="icon">
                     <a
                       href="https://github.com/3x6x9/devdeck-dev"
@@ -32,10 +38,20 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <p className="mt-2 text-muted-foreground md:col-start-1 md:row-start-2 md:mt-0">
-                Modern developer utilities. Fast, private, and free.
-              </p>
-              <DashboardSearchInput className="md:col-start-2 md:row-span-2 md:row-start-1 md:mb-0 md:self-center" />
+              <div className="mt-12 grid items-end gap-6 md:grid-cols-[minmax(0,1fr)_minmax(18rem,25rem)]">
+                <div>
+                  <p className="mb-3 text-sm font-medium text-muted-foreground">
+                    Developer toolbox
+                  </p>
+                  <h1 className="max-w-xl text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
+                    Every utility, one deck away.
+                  </h1>
+                  <p className="mt-4 max-w-lg text-base text-muted-foreground">
+                    Fast, private browser tools for your everyday workflow.
+                  </p>
+                </div>
+                <DashboardSearchInput className="md:mb-0" />
+              </div>
             </header>
 
             <DashboardTools />

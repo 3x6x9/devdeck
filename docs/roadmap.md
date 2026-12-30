@@ -8,9 +8,9 @@
 - [x] Unix Time Converter
 - [x] ToolLayout system
 - [x] Theme System (Dark / Light)
-- [ ] Dashboard v2 (categories + polish)
+- [x] Dashboard v2 (categories + polish)
 - [x] Dashboard search
-- [ ] Tool categories
+- [x] Tool categories
 - [ ] Empty states
 - [x] UUID Generator
 - [x] JWT Decoder

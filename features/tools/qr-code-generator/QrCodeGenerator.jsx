@@ -158,7 +158,7 @@ export default function QrCodeGenerator() {
 		<ToolLayout
 			title="QR Code Generator"
 			description="Generate QR codes from text, URLs, or Wi-Fi credentials."
-			category="Encoding"
+			category="Generators"
 		>
 			{/* INPUT */}
 			<Card className="p-5 space-y-4">
