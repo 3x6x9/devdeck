@@ -13,7 +13,8 @@ import {
 	FileText,
 	BadgeInfo,
 	Palette,
-	GitCompareArrows
+	GitCompareArrows,
+	Regex
 } from "lucide-react";
 
 /**
@@ -227,6 +228,18 @@ export const tools = [
 		accent: "indigo",
 		featured: false,
 		tags: ["diff", "compare", "text", "changes", "difference"]
+	},
+	{
+		id: "regex-tester",
+		title: "Regex Tester",
+		description: "Test JavaScript regular expressions and inspect matches and capture groups.",
+		href: "/tools/regex-tester",
+		status: "available",
+		category: "Utilities",
+		icon: Regex,
+		accent: "amber",
+		featured: false,
+		tags: ["regex", "regexp", "pattern", "matching", "capture"]
 	}
 ];
 
