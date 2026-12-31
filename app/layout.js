@@ -11,7 +11,18 @@ export const metadata = {
 		template: "DevDeck | %s",
 		default: "DevDeck"
 	},
-	description: "Modern developer utilities. Fast, private, and free."
+	description: "Modern developer utilities. Fast, private, and free.",
+	openGraph: {
+		type: "website",
+		siteName: "DevDeck",
+		title: "DevDeck",
+		description: "Modern developer utilities. Fast, private, and free."
+	},
+	twitter: {
+		card: "summary_large_image",
+		title: "DevDeck",
+		description: "Modern developer utilities. Fast, private, and free."
+	}
 };
 
 const inter = Inter({
