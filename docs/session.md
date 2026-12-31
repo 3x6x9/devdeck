@@ -1575,6 +1575,8 @@ Completed tools:
 * Cron Parser
 * Filler Text Generator
 * Password Generator
+* Text Diff Checker
+* Regex Tester
 
 Analytics architecture:
 

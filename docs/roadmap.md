@@ -18,6 +18,8 @@
 - [x] Base64 Encoder / Decoder
 - [x] URL Encoder
 - [x] Hash Generator
+- [x] Text Diff Checker
+- [x] Regex Tester
 - [ ] Favorites
 - [ ] Command Palette
 - [ ] Keyboard Shortcuts
