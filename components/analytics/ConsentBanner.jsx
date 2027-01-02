@@ -4,6 +4,7 @@ import { useConsent } from "@/hooks/useConsent";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { ShieldCheck } from "lucide-react";
 
 export default function ConsentBanner() {
 	const {
@@ -31,11 +32,20 @@ export default function ConsentBanner() {
 							Help improve DevDeck
 						</h2>
 
-						<p className="text-sm text-muted-foreground">
-							DevDeck uses privacy-friendly, anonymized analytics to
-							understand which tools are used most often. No advertising
-							cookies or personal profiles are created.
+						<div className="flex items-start gap-3 rounded-lg border border-primary/20 bg-primary/5 p-4">
+							<ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+							<div className="space-y-1">
+								<p className="font-semibold text-foreground">
+									Privacy-friendly and anonymized analytics.
+								</p>
+								<p className="text-sm font-medium text-foreground">
+									No advertising cookies or personal profiles are created.
+								</p>
+							</div>
+						</div>
 
+						<p className="text-sm text-muted-foreground">
+							DevDeck uses analytics to understand which tools are used most often.
 						</p>
 						<p className="text-sm text-muted-foreground">
 							Accept to enable Vercel Web Analytics and Speed Insights
