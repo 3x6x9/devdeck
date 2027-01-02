@@ -14,6 +14,7 @@ import {
 	BadgeInfo,
 	Palette,
 	GitCompareArrows,
+	ListChecks,
 	Regex
 } from "lucide-react";
 
@@ -240,6 +241,18 @@ export const tools = [
 		accent: "amber",
 		featured: false,
 		tags: ["regex", "regexp", "pattern", "matching", "capture"]
+	},
+	{
+		id: "duplicate-checker",
+		title: "Duplicate Checker",
+		description: "Find repeated words in a text block, ignoring capitalization.",
+		href: "/tools/duplicate-checker",
+		status: "available",
+		category: "Utilities",
+		icon: ListChecks,
+		accent: "teal",
+		featured: false,
+		tags: ["duplicate", "words", "text", "repeat", "checker"]
 	}
 ];
 
