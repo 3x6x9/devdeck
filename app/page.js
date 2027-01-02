@@ -17,7 +17,7 @@ async function getGithubStars() {
           Accept: "application/vnd.github+json",
           "X-GitHub-Api-Version": "2026-03-10",
         },
-        next: { revalidate: 86400 },
+        next: { revalidate: 3600 },
       },
     );
 
