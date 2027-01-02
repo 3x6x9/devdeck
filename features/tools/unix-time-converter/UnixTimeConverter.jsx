@@ -78,7 +78,7 @@ export default function UnixTimeConverter() {
 		<ToolLayout
 			title="Unix Time Converter"
 			description="Convert Unix timestamps into readable dates."
-			category="Time"
+			category="Converters"
 		>
 			{/* INPUT */}
 			<Card className="p-5 space-y-4">

@@ -53,7 +53,7 @@ Never distracting.
 | UUID | Slate |
 | JWT | Violet |
 | Weather | Sky |
-| Regex | Rose |
+| Regex | Amber |
 
 ---
 

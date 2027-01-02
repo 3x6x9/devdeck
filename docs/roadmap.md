@@ -8,9 +8,9 @@
 - [x] Unix Time Converter
 - [x] ToolLayout system
 - [x] Theme System (Dark / Light)
-- [ ] Dashboard v2 (categories + polish)
+- [x] Dashboard v2 (categories + polish)
 - [x] Dashboard search
-- [ ] Tool categories
+- [x] Tool categories
 - [ ] Empty states
 - [x] UUID Generator
 - [x] JWT Decoder
@@ -18,6 +18,8 @@
 - [x] Base64 Encoder / Decoder
 - [x] URL Encoder
 - [x] Hash Generator
+- [x] Text Diff Checker
+- [x] Regex Tester
 - [ ] Favorites
 - [ ] Command Palette
 - [ ] Keyboard Shortcuts

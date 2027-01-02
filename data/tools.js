@@ -12,7 +12,10 @@ import {
 	CalendarClock,
 	FileText,
 	BadgeInfo,
-	Palette
+	Palette,
+	GitCompareArrows,
+	ListChecks,
+	Regex
 } from "lucide-react";
 
 /**
@@ -26,7 +29,7 @@ export const tools = [
 		description: "Generate QR codes from text, URLs, or Wi-Fi credentials.",
 		href: "/tools/qr-code-generator",
 		status: "available", // available | coming-soon | planned
-		category: "Encoding",
+		category: "Generators",
 		icon: QrCode,
 		accent: "emerald",
 		featured: true,
@@ -39,7 +42,7 @@ export const tools = [
 		description: "Convert Unix timestamps to readable local time.",
 		href: "/tools/unix-time-converter",
 		status: "available",
-		category: "Time",
+		category: "Converters",
 		icon: Clock3,
 		accent: "cyan",
 		featured: false,
@@ -98,7 +101,7 @@ export const tools = [
 		title: "Hash Generator",
 		description: "Generate SHA-1, SHA-256, SHA-384, and SHA-512 hashes from text.",
 		href: "/tools/hash-generator",
-		category: "Encoding",
+		category: "Generators",
 		accent: "yellow",
 		tags: ["hash", "sha", "crypto", "security"],
 		featured: false,
@@ -110,7 +113,7 @@ export const tools = [
 		title: "UUID Generator",
 		description: "Generate one or more RFC 4122 version 4 UUIDs instantly.",
 		href: "/tools/uuid-generator",
-		category: "Utilities",
+		category: "Generators",
 		accent: "pink",
 		tags: ["uuid", "guid", "identifier", "random"],
 		featured: false,
@@ -209,11 +212,47 @@ export const tools = [
 		description: "Convert colors between HEX, RGB, and HSL formats.",
 		href: "/tools/color-converter",
 		status: "available",
-		category: "Utilities",
+		category: "Converters",
 		icon: Palette,
 		accent: "rose",
 		featured: false,
 		tags: ["color", "hex", "rgb", "hsl", "css", "converter"]
+	},
+	{
+		id: "text-diff-checker",
+		title: "Text Diff Checker",
+		description: "Compare two text blocks and highlight added and removed lines.",
+		href: "/tools/text-diff-checker",
+		status: "available",
+		category: "Utilities",
+		icon: GitCompareArrows,
+		accent: "indigo",
+		featured: false,
+		tags: ["diff", "compare", "text", "changes", "difference"]
+	},
+	{
+		id: "regex-tester",
+		title: "Regex Tester",
+		description: "Test JavaScript regular expressions and inspect matches and capture groups.",
+		href: "/tools/regex-tester",
+		status: "available",
+		category: "Utilities",
+		icon: Regex,
+		accent: "amber",
+		featured: false,
+		tags: ["regex", "regexp", "pattern", "matching", "capture"]
+	},
+	{
+		id: "duplicate-checker",
+		title: "Duplicate Checker",
+		description: "Find repeated words in a text block, ignoring capitalization.",
+		href: "/tools/duplicate-checker",
+		status: "available",
+		category: "Utilities",
+		icon: ListChecks,
+		accent: "teal",
+		featured: false,
+		tags: ["duplicate", "words", "text", "repeat", "checker"]
 	}
 ];
 
@@ -236,4 +275,27 @@ export function getToolById(id) {
  */
 export function getToolsByStatus(status) {
 	return tools.filter((tool) => tool.status === status);
+}
+
+export function getCategorySlug(category) {
+	return category.toLowerCase();
+}
+
+export function getToolCategories() {
+	const categoryOrder = ["Generators", "Converters", "Encoding", "Parsing", "Utilities"];
+	const categoriesInUse = new Set(tools.map((tool) => tool.category));
+
+	return [
+		...categoryOrder.filter((category) => categoriesInUse.has(category)),
+		...Array.from(categoriesInUse).filter(
+			(category) => !categoryOrder.includes(category)
+		)
+	];
+}
+
+export function getCategoryFromSlug(slug) {
+	const normalizedSlug = slug.toLowerCase();
+	return tools.find(
+		(tool) => getCategorySlug(tool.category) === normalizedSlug
+	)?.category;
 }

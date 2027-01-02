@@ -108,7 +108,7 @@ export default function HashGenerator() {
 		<ToolLayout
 			title="Hash Generator"
 			description="Generate SHA-1, SHA-256, SHA-384, and SHA-512 hashes from text."
-			category="Encoding"
+			category="Generators"
 		>
 			<div className="mb-4">
 				<Select
